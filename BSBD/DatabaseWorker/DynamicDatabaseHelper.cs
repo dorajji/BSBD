@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using BSBD;
 
 public static class DynamicDatabaseHelper
 {
@@ -7,7 +8,8 @@ public static class DynamicDatabaseHelper
 
     public static string BuildConnectionString(string login, string password)
     {
-        return $@"Server={ServerName};Database={DatabaseName};User Id={login};Password={password};Encrypt=False;";
+        AppSession.ConnectionString = $@"Server={ServerName};Database={DatabaseName};User Id={login};Password={password};Encrypt=False;";
+        return AppSession.ConnectionString;
     }
 
     public static bool TestConnection(string login, string password, out string errorMessage)

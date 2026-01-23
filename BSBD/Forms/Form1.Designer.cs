@@ -106,12 +106,14 @@
             // 
             UserName.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             UserName.AutoSize = true;
+            UserName.Cursor = Cursors.Hand;
             UserName.Font = new Font("Segoe UI", 10F);
             UserName.Location = new Point(812, 9);
             UserName.Name = "UserName";
             UserName.Size = new Size(90, 23);
             UserName.TabIndex = 0;
             UserName.Text = "UserName";
+            UserName.Click += UserName_Click;
             // 
             // Form1
             // 
