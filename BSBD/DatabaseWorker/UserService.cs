@@ -105,7 +105,7 @@ namespace BSBD.DatabaseWorker
             new SqlParameter("@Login", System.Data.SqlDbType.NVarChar, 255) { Value = login ?? (object)DBNull.Value },
             new SqlParameter("@NewLevel", System.Data.SqlDbType.NVarChar, 50) { Value = newLevel ?? (object)DBNull.Value }
         };
-            ExecuteProcedure("dbo.UpdateUserLevel", parameters);
+            ExecuteProcedure("dbo.UpdateUserAccountLevel", parameters);
         }
     }
 }

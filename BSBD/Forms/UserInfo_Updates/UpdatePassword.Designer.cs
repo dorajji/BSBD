@@ -30,8 +30,8 @@
         {
             Confirm = new Button();
             NewPassword = new TextBox();
-            this.NewPassword_label = new Label();
-            this.OldPassword_label = new Label();
+            NewPassword_label = new Label();
+            OldPassword_label = new Label();
             OldPassword = new TextBox();
             SuspendLayout();
             // 
@@ -44,6 +44,7 @@
             Confirm.TabIndex = 6;
             Confirm.Text = "Подтвердить";
             Confirm.UseVisualStyleBackColor = true;
+            Confirm.Click += Confirm_Click;
             // 
             // NewPassword
             // 
@@ -56,23 +57,23 @@
             // 
             // NewPassword_label
             // 
-            this.NewPassword_label.AutoSize = true;
-            this.NewPassword_label.Font = new Font("Segoe UI", 12F);
-            this.NewPassword_label.Location = new Point(12, 55);
-            this.NewPassword_label.Name = "NewPassword_label";
-            this.NewPassword_label.Size = new Size(151, 28);
-            this.NewPassword_label.TabIndex = 3;
-            this.NewPassword_label.Text = "Новый пароль:";
+            NewPassword_label.AutoSize = true;
+            NewPassword_label.Font = new Font("Segoe UI", 12F);
+            NewPassword_label.Location = new Point(12, 55);
+            NewPassword_label.Name = "NewPassword_label";
+            NewPassword_label.Size = new Size(151, 28);
+            NewPassword_label.TabIndex = 3;
+            NewPassword_label.Text = "Новый пароль:";
             // 
             // OldPassword_label
             // 
-            this.OldPassword_label.AutoSize = true;
-            this.OldPassword_label.Font = new Font("Segoe UI", 12F);
-            this.OldPassword_label.Location = new Point(12, 15);
-            this.OldPassword_label.Name = "OldPassword_label";
-            this.OldPassword_label.Size = new Size(156, 28);
-            this.OldPassword_label.TabIndex = 4;
-            this.OldPassword_label.Text = "Старый пароль:";
+            OldPassword_label.AutoSize = true;
+            OldPassword_label.Font = new Font("Segoe UI", 12F);
+            OldPassword_label.Location = new Point(12, 15);
+            OldPassword_label.Name = "OldPassword_label";
+            OldPassword_label.Size = new Size(156, 28);
+            OldPassword_label.TabIndex = 4;
+            OldPassword_label.Text = "Старый пароль:";
             // 
             // OldPassword
             // 
@@ -91,9 +92,10 @@
             Controls.Add(Confirm);
             Controls.Add(OldPassword);
             Controls.Add(NewPassword);
-            Controls.Add(this.NewPassword_label);
-            Controls.Add(this.OldPassword_label);
+            Controls.Add(NewPassword_label);
+            Controls.Add(OldPassword_label);
             Name = "UpdatePassword";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Изменение пароля";
             ResumeLayout(false);
             PerformLayout();

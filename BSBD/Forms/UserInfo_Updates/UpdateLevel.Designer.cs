@@ -66,6 +66,7 @@
             Confirm.TabIndex = 7;
             Confirm.Text = "Подтвердить";
             Confirm.UseVisualStyleBackColor = true;
+            Confirm.Click += Confirm_Click;
             // 
             // UpdateLevel
             // 
@@ -76,6 +77,7 @@
             Controls.Add(radioButton_Standart);
             Controls.Add(radioButton_Premium);
             Name = "UpdateLevel";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Изменение Уровня аккаунта";
             Load += UpdateLevel_Load;
             ResumeLayout(false);

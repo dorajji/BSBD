@@ -113,7 +113,7 @@
             contextMenuStrip_AccountLevel.ImageScalingSize = new Size(20, 20);
             contextMenuStrip_AccountLevel.Items.AddRange(new ToolStripItem[] { изменитьУровеньАккаунтаToolStripMenuItem });
             contextMenuStrip_AccountLevel.Name = "contextMenuStrip_AccountLevel";
-            contextMenuStrip_AccountLevel.Size = new Size(274, 56);
+            contextMenuStrip_AccountLevel.Size = new Size(274, 28);
             // 
             // изменитьУровеньАккаунтаToolStripMenuItem
             // 
@@ -157,6 +157,7 @@
             Controls.Add(Password);
             Controls.Add(UserName);
             Name = "UserInfo";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "UserInfo";
             Load += UserInfo_Load;
             contextMenuStrip_UserName.ResumeLayout(false);

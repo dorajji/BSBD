@@ -32,6 +32,7 @@
             NewUserName = new Label();
             UserName = new TextBox();
             Confirm = new Button();
+            label1 = new Label();
             SuspendLayout();
             // 
             // OldUserName
@@ -72,17 +73,30 @@
             Confirm.TabIndex = 2;
             Confirm.Text = "Подтвердить";
             Confirm.UseVisualStyleBackColor = true;
+            Confirm.Click += Confirm_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
+            label1.Location = new Point(60, 134);
+            label1.Name = "label1";
+            label1.Size = new Size(279, 20);
+            label1.TabIndex = 3;
+            label1.Text = "лучше не использовать, все сломается";
             // 
             // UpdateLogin
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(400, 147);
+            ClientSize = new Size(400, 161);
+            Controls.Add(label1);
             Controls.Add(Confirm);
             Controls.Add(UserName);
             Controls.Add(NewUserName);
             Controls.Add(OldUserName);
             Name = "UpdateLogin";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Изменение Логина";
             Load += UpdateLogin_Load;
             ResumeLayout(false);
@@ -95,5 +109,6 @@
         private Label NewUserName;
         private TextBox UserName;
         private Button Confirm;
+        private Label label1;
     }
 }

@@ -43,6 +43,7 @@
             Confirm.TabIndex = 6;
             Confirm.Text = "Подтвердить";
             Confirm.UseVisualStyleBackColor = true;
+            Confirm.Click += Confirm_Click;
             // 
             // Email
             // 
@@ -83,6 +84,7 @@
             Controls.Add(NewEmail);
             Controls.Add(OldEmail);
             Name = "UpdateEmail";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Изменение Почты";
             Load += UpdateEmail_Load;
             ResumeLayout(false);
