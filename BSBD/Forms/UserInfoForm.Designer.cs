@@ -1,6 +1,6 @@
 ﻿namespace BSBD
 {
-    partial class UserInfo
+    partial class UserInfoForm
     {
         /// <summary>
         /// Required designer variable.

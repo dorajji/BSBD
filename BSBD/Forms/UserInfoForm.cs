@@ -3,9 +3,9 @@ using BSBD.Forms.UserInfo_Updates;
 
 namespace BSBD
 {
-    public partial class UserInfo : Form
+    public partial class UserInfoForm : Form
     {
-        public UserInfo()
+        public UserInfoForm()
         {
             InitializeComponent();
         }

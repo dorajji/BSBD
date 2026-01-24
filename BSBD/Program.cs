@@ -9,7 +9,7 @@ namespace BSBD
             MainForm loginForm = new MainForm();
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
-                Application.Run(new Form1());
+                Application.Run(new MenuForm());
             }
         }
     }
