@@ -41,4 +41,19 @@ public static class DynamicDatabaseHelper
         conn.Open();
         return conn;
     }
+
+    internal static void ExecuteProcedure(string procedureName, SqlParameter[] parameters)
+    {
+        if (string.IsNullOrEmpty(AppSession.ConnectionString))
+            throw new InvalidOperationException("Пользователь не авторизован.");
+
+        using var connection = new SqlConnection(AppSession.ConnectionString);
+        connection.Open();
+
+        using var command = new SqlCommand(procedureName, connection);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddRange(parameters);
+
+        command.ExecuteNonQuery();
+    }
 }

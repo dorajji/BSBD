@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using BSBD.DatabaseWorker;
 
 namespace BSBD.DatabaseWorker
 {
@@ -52,39 +53,26 @@ namespace BSBD.DatabaseWorker
             return result.ToString();
         }
 
-        private static void ExecuteProcedure(string procedureName, SqlParameter[] parameters)
-        {
-            if (string.IsNullOrEmpty(AppSession.ConnectionString))
-                throw new InvalidOperationException("Пользователь не авторизован.");
-
-            using var connection = new SqlConnection(AppSession.ConnectionString);
-            connection.Open();
-
-            using var command = new SqlCommand(procedureName, connection);
-            command.CommandType = System.Data.CommandType.StoredProcedure;
-            command.Parameters.AddRange(parameters);
-
-            command.ExecuteNonQuery();
-        }
-
         public static void UpdateLogin(string oldLogin, string newLogin)
         {
             var parameters = new[]
             {
             new SqlParameter("@OldLogin", System.Data.SqlDbType.NVarChar, 255) { Value = oldLogin ?? (object)DBNull.Value },
             new SqlParameter("@NewLogin", System.Data.SqlDbType.NVarChar, 255) { Value = newLogin ?? (object)DBNull.Value }
-        };
-            ExecuteProcedure("dbo.UpdateUserLogin", parameters);
+            };
+
+            DynamicDatabaseHelper.ExecuteProcedure("dbo.UpdateUserLogin", parameters);
         }
 
         public static void UpdateEmail(string login, string newEmail)
         {
             var parameters = new[]
             {
-            new SqlParameter("@Login", System.Data.SqlDbType.NVarChar, 255) { Value = login ?? (object)DBNull.Value },
-            new SqlParameter("@NewEmail", System.Data.SqlDbType.NVarChar, 255) { Value = newEmail ?? (object)DBNull.Value }
-        };
-            ExecuteProcedure("dbo.UpdateUserEmail", parameters);
+                new SqlParameter("@Login", System.Data.SqlDbType.NVarChar, 255) { Value = login ?? (object)DBNull.Value },
+                new SqlParameter("@NewEmail", System.Data.SqlDbType.NVarChar, 255) { Value = newEmail ?? (object)DBNull.Value }
+            };
+
+            DynamicDatabaseHelper.ExecuteProcedure("dbo.UpdateUserEmail", parameters);
         }
 
         public static void UpdatePassword(string login, string oldPassword, string newPassword)
@@ -95,7 +83,7 @@ namespace BSBD.DatabaseWorker
             new SqlParameter("@OldPassword", System.Data.SqlDbType.NVarChar, 255) { Value = oldPassword ?? (object)DBNull.Value },
             new SqlParameter("@NewPassword", System.Data.SqlDbType.NVarChar, 255) { Value = newPassword ?? (object)DBNull.Value }
         };
-            ExecuteProcedure("dbo.UpdateUserPassword", parameters);
+            DynamicDatabaseHelper.ExecuteProcedure("dbo.UpdateUserPassword", parameters);
         }
 
         public static void UpdateLevel(string login, string newLevel)
@@ -105,7 +93,7 @@ namespace BSBD.DatabaseWorker
             new SqlParameter("@Login", System.Data.SqlDbType.NVarChar, 255) { Value = login ?? (object)DBNull.Value },
             new SqlParameter("@NewLevel", System.Data.SqlDbType.NVarChar, 50) { Value = newLevel ?? (object)DBNull.Value }
         };
-            ExecuteProcedure("dbo.UpdateUserAccountLevel", parameters);
+            DynamicDatabaseHelper.ExecuteProcedure("dbo.UpdateUserAccountLevel", parameters);
         }
     }
 }
