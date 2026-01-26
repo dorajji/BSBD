@@ -89,6 +89,7 @@
             tabControl.SelectedIndex = 0;
             tabControl.Size = new Size(828, 471);
             tabControl.TabIndex = 6;
+            tabControl.Selected += tabControl_Selected;
             // 
             // eventsPage
             // 

@@ -38,10 +38,9 @@
             // 
             // label1
             // 
-            label1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.Font = new Font("Freestyle Script", 20F);
-            label1.Location = new Point(349, 198);
+            label1.Location = new Point(188, 51);
             label1.Name = "label1";
             label1.Size = new Size(234, 40);
             label1.TabIndex = 1;
@@ -51,7 +50,7 @@
             // 
             UserName.Cursor = Cursors.IBeam;
             UserName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            UserName.Location = new Point(304, 253);
+            UserName.Location = new Point(143, 106);
             UserName.MaxLength = 255;
             UserName.Name = "UserName";
             UserName.Size = new Size(323, 34);
@@ -60,10 +59,9 @@
             // 
             // label2
             // 
-            label2.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.Font = new Font("Freestyle Script", 12F);
-            label2.Location = new Point(224, 261);
+            label2.Location = new Point(63, 114);
             label2.Name = "label2";
             label2.Size = new Size(62, 25);
             label2.TabIndex = 1;
@@ -71,10 +69,9 @@
             // 
             // label3
             // 
-            label3.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label3.AutoSize = true;
             label3.Font = new Font("Freestyle Script", 12F);
-            label3.Location = new Point(224, 301);
+            label3.Location = new Point(63, 154);
             label3.Name = "label3";
             label3.Size = new Size(74, 25);
             label3.TabIndex = 1;
@@ -82,9 +79,10 @@
             // 
             // Login
             // 
+            Login.AutoSize = true;
             Login.Cursor = Cursors.Hand;
             Login.Font = new Font("Segoe UI", 12F);
-            Login.Location = new Point(409, 333);
+            Login.Location = new Point(248, 186);
             Login.Name = "Login";
             Login.Size = new Size(113, 41);
             Login.TabIndex = 4;
@@ -96,7 +94,7 @@
             // 
             Password.Cursor = Cursors.IBeam;
             Password.Font = new Font("Segoe UI", 12F);
-            Password.Location = new Point(304, 293);
+            Password.Location = new Point(143, 146);
             Password.Name = "Password";
             Password.PasswordChar = '*';
             Password.Size = new Size(323, 34);
@@ -107,14 +105,13 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(914, 600);
+            ClientSize = new Size(590, 280);
             Controls.Add(Password);
             Controls.Add(Login);
             Controls.Add(UserName);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(3, 4, 3, 4);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;

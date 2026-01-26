@@ -10,6 +10,9 @@ namespace BSBD
 {
     public partial class MenuForm : Form
     {
+        private bool _accountsLoaded = false;
+        private bool _operationsLoaded = false;
+
         public MenuForm()
         {
             InitializeComponent();
@@ -23,8 +26,6 @@ namespace BSBD
             LoadEvents();
             LoadGoals();
             LoadTasks();
-            LoadAccounts();
-            LoadOperations();
         }
 
         private void UserName_Click(object sender, EventArgs e)
@@ -111,27 +112,78 @@ namespace BSBD
 
         private void LoadAccounts()
         {
-            LoadDataFromFunction(dataGridViewAccounts, "GetAccountsByUser", new Dictionary<string, string>
+            try
             {
-                ["AccountID"] = "Id",
-                ["Name"] = "Name",
-                ["Amount"] = "Amount",
-                ["Note"] = "Note"
-            });
+                LoadDataFromFunction(dataGridViewAccounts, "GetAccountsByUser", new Dictionary<string, string>
+                {
+                    ["AccountID"] = "Id",
+                    ["Name"] = "Name",
+                    ["Amount"] = "Amount",
+                    ["Note"] = "Note"
+                });
+            }
+            catch (SqlException ex) when (ex.Message.Contains("Запрещено разрешение") || ex.Number == 229)
+            {
+                // Очищаем таблицу
+                dataGridViewAccounts.DataSource = null;
+                dataGridViewAccounts.Rows.Clear();
+                dataGridViewAccounts.Columns.Clear();
+
+                // Показываем понятное сообщение
+                MessageBox.Show(
+                    "У вашего уровня аккаунта недостаточно прав для просмотра счетов.",
+                    "Доступ запрещён",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                _accountsLoaded = false;
+            }
+            catch (Exception ex)
+            {
+                // Любая другая ошибка
+                MessageBox.Show($"Ошибка загрузки счетов: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                _accountsLoaded = false;
+            }
         }
 
         private void LoadOperations()
         {
-            LoadDataFromFunction(dataGridViewOperations, "GetOperationsByUser", new Dictionary<string, string>
+            try
             {
-                ["OperationID"] = "Id",
-                ["AccountID"] = "AccountId",
-                ["Type"] = "Type",
-                ["Date"] = "Date",
-                ["Amount"] = "Amount",
-                ["Category"] = "Category",
-                ["Note"] = "Note"
-            });
+                LoadDataFromFunction(dataGridViewOperations, "GetOperationsByUser", new Dictionary<string, string>
+                {
+                    ["OperationID"] = "Id",
+                    ["AccountID"] = "AccountId",
+                    ["Type"] = "Type",
+                    ["Date"] = "Date",
+                    ["Amount"] = "Amount",
+                    ["Category"] = "Category",
+                    ["Note"] = "Note"
+                });
+            }
+            catch (SqlException ex) when (ex.Message.Contains("Запрещено разрешение") || ex.Number == 229)
+            {
+                dataGridViewOperations.DataSource = null;
+                dataGridViewOperations.Rows.Clear();
+                dataGridViewOperations.Columns.Clear();
+
+                MessageBox.Show(
+                    "У вашего уровня аккаунта недостаточно прав для просмотра операций.",
+                    "Доступ запрещён",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                _operationsLoaded = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки операций: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                _operationsLoaded = false;
+            }
         }
 
         // === УНИВЕРСАЛЬНЫЙ МЕТОД ЗАГРУЗКИ ===
@@ -180,6 +232,8 @@ namespace BSBD
             SetColumnHeader(grid, "Amount", "Сумма");
             SetColumnHeader(grid, "Type", "Тип");
             SetColumnHeader(grid, "Category", "Категория");
+            SetColumnHeader(grid, "GoalId", "ID цели");
+            SetColumnHeader(grid, "AccountId", "ID счёта");
         }
 
         private void SetColumnHeader(DataGridView grid, string columnName, string headerText)
@@ -372,6 +426,22 @@ namespace BSBD
         private void btnDeleteOperation_Click(object sender, EventArgs e)
         {
             DeleteRow(dataGridViewOperations, "DeleteOperation");
+        }
+
+        private void tabControl_Selected(object sender, TabControlEventArgs e)
+        {
+            var tabPage = e.TabPage;
+
+            if (tabPage.Name == "accountsPage" && !_accountsLoaded)
+            {
+                LoadAccounts();
+                _accountsLoaded = true;
+            }
+            else if (tabPage.Name == "operationsPage" && !_operationsLoaded)
+            {
+                LoadOperations();
+                _operationsLoaded = true;
+            }
         }
     }
 }
