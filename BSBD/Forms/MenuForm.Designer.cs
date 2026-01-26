@@ -31,19 +31,19 @@
             UserName = new Label();
             tabControl = new TabControl();
             eventsPage = new TabPage();
-            Apply_Events = new Button();
+            btnAddEvent = new Button();
             dataGridViewEvents = new DataGridView();
             goalsPage = new TabPage();
-            Apply_Goals = new Button();
+            btnAddGoal = new Button();
             dataGridViewGoals = new DataGridView();
             tasksPage = new TabPage();
-            Apply_Tasks = new Button();
+            btnAddTask = new Button();
             dataGridViewTasks = new DataGridView();
             accountsPage = new TabPage();
-            Apply_Accounts = new Button();
+            btnAddAccount = new Button();
             dataGridViewAccounts = new DataGridView();
             operationsPage = new TabPage();
-            Apply_Operations = new Button();
+            btnAddOperation = new Button();
             dataGridViewOperations = new DataGridView();
             tabControl.SuspendLayout();
             eventsPage.SuspendLayout();
@@ -87,7 +87,7 @@
             // 
             // eventsPage
             // 
-            eventsPage.Controls.Add(Apply_Events);
+            eventsPage.Controls.Add(btnAddEvent);
             eventsPage.Controls.Add(dataGridViewEvents);
             eventsPage.Font = new Font("Segoe UI", 9F);
             eventsPage.Location = new Point(4, 32);
@@ -97,19 +97,20 @@
             eventsPage.TabIndex = 0;
             eventsPage.Text = "События";
             // 
-            // Apply_Events
+            // btnAddEvent
             // 
-            Apply_Events.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Apply_Events.Location = new Point(703, 6);
-            Apply_Events.Name = "Apply_Events";
-            Apply_Events.Size = new Size(111, 29);
-            Apply_Events.TabIndex = 1;
-            Apply_Events.Text = "Обновить";
-            Apply_Events.UseVisualStyleBackColor = true;
+            btnAddEvent.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAddEvent.Location = new Point(703, 6);
+            btnAddEvent.Name = "btnAddEvent";
+            btnAddEvent.Size = new Size(111, 29);
+            btnAddEvent.TabIndex = 1;
+            btnAddEvent.Text = "Добавить";
+            btnAddEvent.UseVisualStyleBackColor = true;
+            btnAddEvent.Click += btnAddEvent_Click;
             // 
             // dataGridViewEvents
             // 
-            dataGridViewEvents.AllowUserToOrderColumns = true;
+            dataGridViewEvents.AllowUserToAddRows = false;
             dataGridViewEvents.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewEvents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewEvents.Location = new Point(7, 42);
@@ -121,7 +122,7 @@
             // 
             // goalsPage
             // 
-            goalsPage.Controls.Add(Apply_Goals);
+            goalsPage.Controls.Add(btnAddGoal);
             goalsPage.Controls.Add(dataGridViewGoals);
             goalsPage.Font = new Font("Segoe UI", 9F);
             goalsPage.Location = new Point(4, 32);
@@ -131,18 +132,20 @@
             goalsPage.TabIndex = 1;
             goalsPage.Text = "Цели";
             // 
-            // Apply_Goals
+            // btnAddGoal
             // 
-            Apply_Goals.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Apply_Goals.Location = new Point(703, 6);
-            Apply_Goals.Name = "Apply_Goals";
-            Apply_Goals.Size = new Size(111, 29);
-            Apply_Goals.TabIndex = 1;
-            Apply_Goals.Text = "Обновить";
-            Apply_Goals.UseVisualStyleBackColor = true;
+            btnAddGoal.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAddGoal.Location = new Point(703, 6);
+            btnAddGoal.Name = "btnAddGoal";
+            btnAddGoal.Size = new Size(111, 29);
+            btnAddGoal.TabIndex = 1;
+            btnAddGoal.Text = "Добавить";
+            btnAddGoal.UseVisualStyleBackColor = true;
+            btnAddGoal.Click += btnAddGoal_Click;
             // 
             // dataGridViewGoals
             // 
+            dataGridViewGoals.AllowUserToAddRows = false;
             dataGridViewGoals.AllowUserToOrderColumns = true;
             dataGridViewGoals.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewGoals.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -154,7 +157,7 @@
             // 
             // tasksPage
             // 
-            tasksPage.Controls.Add(Apply_Tasks);
+            tasksPage.Controls.Add(btnAddTask);
             tasksPage.Controls.Add(dataGridViewTasks);
             tasksPage.Font = new Font("Segoe UI", 9F);
             tasksPage.Location = new Point(4, 32);
@@ -163,18 +166,20 @@
             tasksPage.TabIndex = 2;
             tasksPage.Text = "Задачи";
             // 
-            // Apply_Tasks
+            // btnAddTask
             // 
-            Apply_Tasks.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Apply_Tasks.Location = new Point(703, 6);
-            Apply_Tasks.Name = "Apply_Tasks";
-            Apply_Tasks.Size = new Size(111, 29);
-            Apply_Tasks.TabIndex = 1;
-            Apply_Tasks.Text = "Обновить";
-            Apply_Tasks.UseVisualStyleBackColor = true;
+            btnAddTask.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAddTask.Location = new Point(703, 6);
+            btnAddTask.Name = "btnAddTask";
+            btnAddTask.Size = new Size(111, 29);
+            btnAddTask.TabIndex = 1;
+            btnAddTask.Text = "Добавить";
+            btnAddTask.UseVisualStyleBackColor = true;
+            btnAddTask.Click += btnAddTask_Click;
             // 
             // dataGridViewTasks
             // 
+            dataGridViewTasks.AllowUserToAddRows = false;
             dataGridViewTasks.AllowUserToOrderColumns = true;
             dataGridViewTasks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewTasks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -186,7 +191,7 @@
             // 
             // accountsPage
             // 
-            accountsPage.Controls.Add(Apply_Accounts);
+            accountsPage.Controls.Add(btnAddAccount);
             accountsPage.Controls.Add(dataGridViewAccounts);
             accountsPage.Font = new Font("Segoe UI", 9F);
             accountsPage.Location = new Point(4, 32);
@@ -195,18 +200,20 @@
             accountsPage.TabIndex = 3;
             accountsPage.Text = "Счета";
             // 
-            // Apply_Accounts
+            // btnAddAccount
             // 
-            Apply_Accounts.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Apply_Accounts.Location = new Point(703, 6);
-            Apply_Accounts.Name = "Apply_Accounts";
-            Apply_Accounts.Size = new Size(111, 29);
-            Apply_Accounts.TabIndex = 1;
-            Apply_Accounts.Text = "Обновить";
-            Apply_Accounts.UseVisualStyleBackColor = true;
+            btnAddAccount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAddAccount.Location = new Point(703, 6);
+            btnAddAccount.Name = "btnAddAccount";
+            btnAddAccount.Size = new Size(111, 29);
+            btnAddAccount.TabIndex = 1;
+            btnAddAccount.Text = "Добавить";
+            btnAddAccount.UseVisualStyleBackColor = true;
+            btnAddAccount.Click += btnAddAccount_Click;
             // 
             // dataGridViewAccounts
             // 
+            dataGridViewAccounts.AllowUserToAddRows = false;
             dataGridViewAccounts.AllowUserToOrderColumns = true;
             dataGridViewAccounts.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewAccounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -218,7 +225,7 @@
             // 
             // operationsPage
             // 
-            operationsPage.Controls.Add(Apply_Operations);
+            operationsPage.Controls.Add(btnAddOperation);
             operationsPage.Controls.Add(dataGridViewOperations);
             operationsPage.Font = new Font("Segoe UI", 9F);
             operationsPage.Location = new Point(4, 32);
@@ -227,18 +234,20 @@
             operationsPage.TabIndex = 4;
             operationsPage.Text = "Операции";
             // 
-            // Apply_Operations
+            // btnAddOperation
             // 
-            Apply_Operations.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Apply_Operations.Location = new Point(703, 6);
-            Apply_Operations.Name = "Apply_Operations";
-            Apply_Operations.Size = new Size(111, 29);
-            Apply_Operations.TabIndex = 1;
-            Apply_Operations.Text = "Обновить";
-            Apply_Operations.UseVisualStyleBackColor = true;
+            btnAddOperation.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAddOperation.Location = new Point(703, 6);
+            btnAddOperation.Name = "btnAddOperation";
+            btnAddOperation.Size = new Size(111, 29);
+            btnAddOperation.TabIndex = 1;
+            btnAddOperation.Text = "Добавить";
+            btnAddOperation.UseVisualStyleBackColor = true;
+            btnAddOperation.Click += btnAddOperation_Click;
             // 
             // dataGridViewOperations
             // 
+            dataGridViewOperations.AllowUserToAddRows = false;
             dataGridViewOperations.AllowUserToOrderColumns = true;
             dataGridViewOperations.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewOperations.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -258,7 +267,7 @@
             Name = "MenuForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Ежедневник";
-            Load += Form1_Load;
+            Load += MenuForm_Load;
             tabControl.ResumeLayout(false);
             eventsPage.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewEvents).EndInit();
@@ -287,10 +296,10 @@
         private DataGridView dataGridViewTasks;
         private DataGridView dataGridViewAccounts;
         private DataGridView dataGridViewOperations;
-        private Button Apply_Events;
-        private Button Apply_Goals;
-        private Button Apply_Tasks;
-        private Button Apply_Accounts;
-        private Button Apply_Operations;
+        private Button btnAddEvent;
+        private Button btnAddGoal;
+        private Button btnAddTask;
+        private Button btnAddAccount;
+        private Button btnAddOperation;
     }
 }

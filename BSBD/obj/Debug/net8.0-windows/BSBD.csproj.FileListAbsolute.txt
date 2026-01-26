@@ -72,6 +72,10 @@ C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj
 C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.UserInfo_Updates.UpdateLevel.resources
 C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.UserInfo_Updates.UpdateLogin.resources
 C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.UserInfo_Updates.UpdatePassword.resources
-C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.Datebook.Event.resources
 C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.MenuForm.resources
 C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.UserInfoForm.resources
+C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.Datebook.AddAccountForm.resources
+C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.Datebook.AddEventForm.resources
+C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.Datebook.AddGoalForm.resources
+C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.Datebook.AddOperationForm.resources
+C:\Users\krole\Documents\Учеба\БСБД\Курсовая\ПО\BSBD\BSBD\obj\Debug\net8.0-windows\BSBD.Forms.Datebook.AddTaskForm.resources

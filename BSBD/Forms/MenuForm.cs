@@ -1,8 +1,9 @@
 ﻿using BSBD.DatabaseWorker;
-using BSBD.Models;
+using BSBD.DatabaseWorker.UpdateDb;
 using Microsoft.Data.SqlClient;
 using System.Data;
-using BSBD.DatabaseWorker.UpdateDb;
+using BSBD.DatabaseWorker.InsertDb;
+using BSBD.Forms.Datebook;
 using System.Windows.Forms;
 
 namespace BSBD
@@ -14,425 +15,285 @@ namespace BSBD
             InitializeComponent();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void MenuForm_Load(object sender, EventArgs e)
         {
             User.Login = AppSession.CurrentUser;
             UserName.Text = $"Пользователь: {User.Login}";
 
-            LoadEventsToGrid();
-            LoadGoalsToGrid();
-            LoadTasksToGrid();
-            LoadAccountsToGrid();
-            LoadOperationsToGrid();
+            LoadEvents();
+            LoadGoals();
+            LoadTasks();
+            LoadAccounts();
+            LoadOperations();
         }
 
         private void UserName_Click(object sender, EventArgs e)
         {
-            UserInfoForm userInfo = new UserInfoForm();
-            userInfo.Show();
+            new UserInfoForm().Show();
         }
-        private void LoadEventsToGrid()
+
+        // === КНОПКИ ДОБАВЛЕНИЯ ===
+
+        private void btnAddEvent_Click(object sender, EventArgs e)
         {
-            string query = $"SELECT * FROM GetEventsByUser('{User.Login}'); --";
-            
+            using var form = new AddEventForm();
+            if (form.ShowDialog() == DialogResult.OK)
+                LoadEvents();
+        }
+
+        private void btnAddGoal_Click(object sender, EventArgs e)
+        {
+            using var form = new AddGoalForm();
+            if (form.ShowDialog() == DialogResult.OK)
+                LoadGoals();
+        }
+
+        private void btnAddTask_Click(object sender, EventArgs e)
+        {
+            using var form = new AddTaskForm();
+            if (form.ShowDialog() == DialogResult.OK)
+                LoadTasks();
+        }
+
+        private void btnAddAccount_Click(object sender, EventArgs e)
+        {
+            using var form = new AddAccountForm();
+            if (form.ShowDialog() == DialogResult.OK)
+                LoadAccounts();
+        }
+
+        private void btnAddOperation_Click(object sender, EventArgs e)
+        {
+            using var form = new AddOperationForm();
+            if (form.ShowDialog() == DialogResult.OK)
+                LoadOperations();
+        }
+
+        // === ЗАГРУЗКА ДАННЫХ ===
+
+        private void LoadEvents()
+        {
+            LoadDataFromFunction(dataGridViewEvents, "GetEventsByUser", new Dictionary<string, string>
+            {
+                ["EventID"] = "Id",
+                ["Name"] = "Name",
+                ["Date"] = "Date",
+                ["Time"] = "Time",
+                ["Location"] = "Location",
+                ["Note"] = "Note"
+            });
+        }
+
+        private void LoadGoals()
+        {
+            LoadDataFromFunction(dataGridViewGoals, "GetGoalsByUser", new Dictionary<string, string>
+            {
+                ["GoalID"] = "Id",
+                ["Name"] = "Name",
+                ["Deadline"] = "Deadline",
+                ["Completeness"] = "Completeness",
+                ["Note"] = "Note"
+            });
+        }
+
+        private void LoadTasks()
+        {
+            LoadDataFromFunction(dataGridViewTasks, "GetTasksByUser", new Dictionary<string, string>
+            {
+                ["TaskID"] = "Id",
+                ["GoalID"] = "GoalId",
+                ["Name"] = "Name",
+                ["Deadline"] = "Deadline",
+                ["Completeness"] = "Completeness",
+                ["Note"] = "Note"
+            });
+        }
+
+        private void LoadAccounts()
+        {
+            LoadDataFromFunction(dataGridViewAccounts, "GetAccountsByUser", new Dictionary<string, string>
+            {
+                ["AccountID"] = "Id",
+                ["Name"] = "Name",
+                ["Amount"] = "Amount",
+                ["Note"] = "Note"
+            });
+        }
+
+        private void LoadOperations()
+        {
+            LoadDataFromFunction(dataGridViewOperations, "GetOperationsByUser", new Dictionary<string, string>
+            {
+                ["OperationID"] = "Id",
+                ["AccountID"] = "AccountId",
+                ["Type"] = "Type",
+                ["Date"] = "Date",
+                ["Amount"] = "Amount",
+                ["Category"] = "Category",
+                ["Note"] = "Note"
+            });
+        }
+
+        // === УНИВЕРСАЛЬНЫЙ МЕТОД ЗАГРУЗКИ ===
+
+        private void LoadDataFromFunction(DataGridView grid, string functionName, Dictionary<string, string> columnMappings)
+        {
+            const string queryTemplate = "SELECT * FROM dbo.{0}(@Login)";
+
             using var connection = new SqlConnection(AppSession.ConnectionString);
-            connection.Open();
-            using var adapter = new SqlDataAdapter(query, connection);
+            using var command = new SqlCommand(string.Format(queryTemplate, functionName), connection);
+            command.Parameters.Add("@Login", SqlDbType.NVarChar, 50).Value = User.Login;
+
+            using var adapter = new SqlDataAdapter(command);
             var dataTable = new DataTable();
             adapter.Fill(dataTable);
 
-            // Переименование столбцов для удобства
-            if (dataTable.Columns.Contains("EventID"))
-                dataTable.Columns["EventID"].ColumnName = "Id";
-
-            dataGridViewEvents.DataSource = dataTable;
-
-            if (dataGridViewEvents.Columns["Date"] != null)
-                dataGridViewEvents.Columns["Date"].DefaultCellStyle.Format = "dd.MM.yyyy";
-
-            if (dataGridViewEvents.Columns["Id"] != null)
-                dataGridViewEvents.Columns["Id"].Visible = false;
-
-            if (dataGridViewEvents.Columns["Name"] != null)
-                dataGridViewEvents.Columns["Name"].HeaderText = "Название";
-            if (dataGridViewEvents.Columns["Date"] != null)
-                dataGridViewEvents.Columns["Date"].HeaderText = "Дата";
-            if (dataGridViewEvents.Columns["Time"] != null)
-                dataGridViewEvents.Columns["Time"].HeaderText = "Время";
-            if (dataGridViewEvents.Columns["Location"] != null)
-                dataGridViewEvents.Columns["Location"].HeaderText = "Место";
-            if (dataGridViewEvents.Columns["Note"] != null)
-                dataGridViewEvents.Columns["Note"].HeaderText = "Заметки";
-
-            // Включение сортировки для всех столбцов
-            foreach (DataGridViewColumn column in dataGridViewEvents.Columns)
+            foreach (var mapping in columnMappings)
             {
-                column.SortMode = DataGridViewColumnSortMode.Automatic;
+                if (dataTable.Columns.Contains(mapping.Key))
+                    dataTable.Columns[mapping.Key].ColumnName = mapping.Value;
             }
+
+            grid.DataSource = dataTable;
+            ConfigureGrid(grid);
         }
 
-        private void LoadGoalsToGrid()
+        // === НАСТРОЙКА СЕТКИ ===
+
+        private void ConfigureGrid(DataGridView grid)
         {
-            string query = $"SELECT * FROM GetGoalsByUser('{User.Login}'); --";
-            
-            using var connection = new SqlConnection(AppSession.ConnectionString);
-            connection.Open();
-            using var adapter = new SqlDataAdapter(query, connection);
-            var dataTable = new DataTable();
-            adapter.Fill(dataTable);
-
-            // Переименование столбцов для удобства
-            if (dataTable.Columns.Contains("GoalID"))
-                dataTable.Columns["GoalID"].ColumnName = "Id";
-
-            dataGridViewGoals.DataSource = dataTable;
-
-            if (dataGridViewGoals.Columns["Id"] != null)
-                dataGridViewGoals.Columns["Id"].Visible = false;
-
-            if (dataGridViewGoals.Columns["Name"] != null)
-                dataGridViewGoals.Columns["Name"].HeaderText = "Название";
-            if (dataGridViewGoals.Columns["Deadline"] != null)
+            foreach (DataGridViewColumn col in grid.Columns)
             {
-                dataGridViewGoals.Columns["Deadline"].HeaderText = "Срок";
-                dataGridViewGoals.Columns["Deadline"].DefaultCellStyle.Format = "dd.MM.yyyy";
+                col.SortMode = DataGridViewColumnSortMode.Automatic;
+                if (col.Name is "Date" or "Deadline")
+                    col.DefaultCellStyle.Format = "dd.MM.yyyy";
             }
-            if (dataGridViewGoals.Columns["Completeness"] != null)
-                dataGridViewGoals.Columns["Completeness"].HeaderText = "Завершенность";
-            if (dataGridViewGoals.Columns["Note"] != null)
-                dataGridViewGoals.Columns["Note"].HeaderText = "Заметки";
 
-            // Включение сортировки для всех столбцов
-            foreach (DataGridViewColumn column in dataGridViewGoals.Columns)
-            {
-                column.SortMode = DataGridViewColumnSortMode.Automatic;
-            }
+            SetColumnHeader(grid, "Id", "ID");
+            SetColumnHeader(grid, "Name", "Название");
+            SetColumnHeader(grid, "Date", "Дата");
+            SetColumnHeader(grid, "Time", "Время");
+            SetColumnHeader(grid, "Location", "Место");
+            SetColumnHeader(grid, "Note", "Заметки");
+            SetColumnHeader(grid, "Deadline", "Срок");
+            SetColumnHeader(grid, "Completeness", "Завершенность");
+            SetColumnHeader(grid, "Amount", "Сумма");
+            SetColumnHeader(grid, "Type", "Тип");
+            SetColumnHeader(grid, "Category", "Категория");
         }
-        private void LoadTasksToGrid()
+
+        private void SetColumnHeader(DataGridView grid, string columnName, string headerText)
         {
-            string query = $"SELECT * FROM GetTasksByUser('{User.Login}'); --";
-            
-            using var connection = new SqlConnection(AppSession.ConnectionString);
-            connection.Open();
-            using var adapter = new SqlDataAdapter(query, connection);
-            var dataTable = new DataTable();
-            adapter.Fill(dataTable);
-
-            // Переименование столбцов для удобства
-            if (dataTable.Columns.Contains("TaskID"))
-                dataTable.Columns["TaskID"].ColumnName = "Id";
-            if (dataTable.Columns.Contains("GoalID"))
-                dataTable.Columns["GoalID"].ColumnName = "GoalId";
-
-            dataGridViewTasks.DataSource = dataTable;
-
-            if (dataGridViewTasks.Columns["Id"] != null)
-                dataGridViewTasks.Columns["Id"].Visible = false;
-            if (dataGridViewTasks.Columns["GoalId"] != null)
-                dataGridViewTasks.Columns["GoalId"].Visible = false;
-
-            if (dataGridViewTasks.Columns["Name"] != null)
-                dataGridViewTasks.Columns["Name"].HeaderText = "Название";
-            if (dataGridViewTasks.Columns["Deadline"] != null)
-            {
-                dataGridViewTasks.Columns["Deadline"].HeaderText = "Срок";
-                dataGridViewTasks.Columns["Deadline"].DefaultCellStyle.Format = "dd.MM.yyyy";
-            }
-            if (dataGridViewTasks.Columns["Completeness"] != null)
-                dataGridViewTasks.Columns["Completeness"].HeaderText = "Завершенность";
-            if (dataGridViewTasks.Columns["Note"] != null)
-                dataGridViewTasks.Columns["Note"].HeaderText = "Заметки";
-
-            // Включение сортировки для всех столбцов
-            foreach (DataGridViewColumn column in dataGridViewTasks.Columns)
-            {
-                column.SortMode = DataGridViewColumnSortMode.Automatic;
-            }
-        }
-        private void LoadAccountsToGrid()
-        {
-            string query = $"SELECT * FROM GetAccountsByUser('{User.Login}'); --";
-            
-            using var connection = new SqlConnection(AppSession.ConnectionString);
-            connection.Open();
-            using var adapter = new SqlDataAdapter(query, connection);
-            var dataTable = new DataTable();
-            adapter.Fill(dataTable);
-
-            // Переименование столбцов для удобства
-            if (dataTable.Columns.Contains("AccountID"))
-                dataTable.Columns["AccountID"].ColumnName = "Id";
-
-            dataGridViewAccounts.DataSource = dataTable;
-
-            if (dataGridViewAccounts.Columns["Id"] != null)
-                dataGridViewAccounts.Columns["Id"].Visible = false;
-
-            if (dataGridViewAccounts.Columns["Name"] != null)
-                dataGridViewAccounts.Columns["Name"].HeaderText = "Название";
-            if (dataGridViewAccounts.Columns["Amount"] != null)
-                dataGridViewAccounts.Columns["Amount"].HeaderText = "Сумма";
-            if (dataGridViewAccounts.Columns["Note"] != null)
-                dataGridViewAccounts.Columns["Note"].HeaderText = "Заметки";
-
-            // Включение сортировки для всех столбцов
-            foreach (DataGridViewColumn column in dataGridViewAccounts.Columns)
-            {
-                column.SortMode = DataGridViewColumnSortMode.Automatic;
-            }
+            if (grid.Columns[columnName] != null)
+                grid.Columns[columnName].HeaderText = headerText;
         }
 
-        private void LoadOperationsToGrid()
-        {
-            string query = $"SELECT * FROM GetOperationsByUser('{User.Login}'); --";
-            
-            using var connection = new SqlConnection(AppSession.ConnectionString);
-            connection.Open();
-            using var adapter = new SqlDataAdapter(query, connection);
-            var dataTable = new DataTable();
-            adapter.Fill(dataTable);
+        // === ОБРАБОТЧИКИ РЕДАКТИРОВАНИЯ ===
 
-            // Переименование столбцов для удобства
-            if (dataTable.Columns.Contains("OperationID"))
-                dataTable.Columns["OperationID"].ColumnName = "Id";
-            if (dataTable.Columns.Contains("AccountID"))
-                dataTable.Columns["AccountID"].ColumnName = "AccountId";
+        private void dataGridViewEvents_CellEndEdit(object sender, DataGridViewCellEventArgs e) =>
+            HandleEventEdit(e);
 
-            dataGridViewOperations.DataSource = dataTable;
+        private void dataGridViewGoals_CellEndEdit(object sender, DataGridViewCellEventArgs e) =>
+            HandleGoalEdit(e);
 
-            if (dataGridViewOperations.Columns["Id"] != null)
-                dataGridViewOperations.Columns["Id"].Visible = false;
-            if (dataGridViewOperations.Columns["AccountId"] != null)
-                dataGridViewOperations.Columns["AccountId"].Visible = false;
+        private void dataGridViewTasks_CellEndEdit(object sender, DataGridViewCellEventArgs e) =>
+            HandleTaskEdit(e);
 
-            if (dataGridViewOperations.Columns["Type"] != null)
-                dataGridViewOperations.Columns["Type"].HeaderText = "Тип";
-            if (dataGridViewOperations.Columns["Date"] != null)
+        private void dataGridViewAccounts_CellEndEdit(object sender, DataGridViewCellEventArgs e) =>
+            HandleAccountEdit(e);
+
+        private void dataGridViewOperations_CellEndEdit(object sender, DataGridViewCellEventArgs e) =>
+            HandleOperationEdit(e);
+
+        // === ЧАСТНЫЕ МЕТОДЫ ОБРАБОТКИ ===
+
+        private void HandleEventEdit(DataGridViewCellEventArgs e) =>
+            HandleRowEdit(dataGridViewEvents, e, (id, col, val) =>
             {
-                dataGridViewOperations.Columns["Date"].HeaderText = "Дата";
-                dataGridViewOperations.Columns["Date"].DefaultCellStyle.Format = "dd.MM.yyyy";
-            }
-            if (dataGridViewOperations.Columns["Amount"] != null)
-                dataGridViewOperations.Columns["Amount"].HeaderText = "Сумма";
-            if (dataGridViewOperations.Columns["Category"] != null)
-                dataGridViewOperations.Columns["Category"].HeaderText = "Категория";
-            if (dataGridViewOperations.Columns["Note"] != null)
-                dataGridViewOperations.Columns["Note"].HeaderText = "Заметки";
+                switch (col)
+                {
+                    case "Name": UpdateEvent.UpdateEventName(id, val); break;
+                    case "Date": if (DateTime.TryParse(val, out var d)) UpdateEvent.UpdateEventDate(id, d); break;
+                    case "Time": if (TimeSpan.TryParse(val, out var t)) UpdateEvent.UpdateEventTime(id, t); break;
+                    case "Location": UpdateEvent.UpdateEventLocation(id, val); break;
+                    case "Note": UpdateEvent.UpdateEventNote(id, val); break;
+                }
+            });
 
-            // Включение сортировки для всех столбцов
-            foreach (DataGridViewColumn column in dataGridViewOperations.Columns)
+        private void HandleGoalEdit(DataGridViewCellEventArgs e) =>
+            HandleRowEdit(dataGridViewGoals, e, (id, col, val) =>
             {
-                column.SortMode = DataGridViewColumnSortMode.Automatic;
-            }
-        }
+                switch (col)
+                {
+                    case "Name": UpdateGoal.UpdateGoalName(id, val); break;
+                    case "Deadline": if (DateTime.TryParse(val, out var d)) UpdateGoal.UpdateGoalDeadline(id, d); break;
+                    case "Completeness": UpdateGoal.UpdateGoalCompleteness(id, val); break;
+                    case "Note": UpdateGoal.UpdateGoalNote(id, val); break;
+                }
+            });
 
-        private void dataGridViewEvents_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        private void HandleTaskEdit(DataGridViewCellEventArgs e) =>
+            HandleRowEdit(dataGridViewTasks, e, (id, col, val) =>
+            {
+                switch (col)
+                {
+                    case "Name": UpdateTask.UpdateTaskName(id, val); break;
+                    case "Deadline": if (DateTime.TryParse(val, out var d)) UpdateTask.UpdateTaskDeadline(id, d); break;
+                    case "Completeness": UpdateTask.UpdateTaskCompleteness(id, val); break;
+                    case "Note": UpdateTask.UpdateTaskNote(id, val); break;
+                }
+            });
+
+        private void HandleAccountEdit(DataGridViewCellEventArgs e) =>
+            HandleRowEdit(dataGridViewAccounts, e, (id, col, val) =>
+            {
+                switch (col)
+                {
+                    case "Name": UpdateAccount.UpdateAccountName(id, val); break;
+                    case "Amount": if (decimal.TryParse(val, out var a)) UpdateAccount.UpdateAccountAmount(id, a); break;
+                    case "Note": UpdateAccount.UpdateAccountNote(id, val); break;
+                }
+            });
+
+        private void HandleOperationEdit(DataGridViewCellEventArgs e) =>
+            HandleRowEdit(dataGridViewOperations, e, (id, col, val) =>
+            {
+                switch (col)
+                {
+                    case "Type": UpdateOperation.UpdateOperationType(id, val); break;
+                    case "Date": if (DateTime.TryParse(val, out var d)) UpdateOperation.UpdateOperationDate(id, d); break;
+                    case "Amount": if (decimal.TryParse(val, out var a)) UpdateOperation.UpdateOperationAmount(id, a); break;
+                    case "Category": UpdateOperation.UpdateOperationCategory(id, val); break;
+                    case "Note": UpdateOperation.UpdateOperationNote(id, val); break;
+                }
+            });
+
+        // === УНИВЕРСАЛЬНЫЙ ОБРАБОТЧИК РЕДАКТИРОВАНИЯ СТРОКИ ===
+
+        private void HandleRowEdit(DataGridView grid, DataGridViewCellEventArgs e, Action<int, string, string> updater)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
 
-            var row = dataGridViewEvents.Rows[e.RowIndex];
-            var column = dataGridViewEvents.Columns[e.ColumnIndex];
+            var row = grid.Rows[e.RowIndex];
+            var column = grid.Columns[e.ColumnIndex];
 
-            if (!int.TryParse(row.Cells["Id"].Value?.ToString(), out int eventId))
-                return;
+            if (!int.TryParse(row.Cells["Id"]?.Value?.ToString(), out int id)) return;
 
             var newValue = row.Cells[e.ColumnIndex].Value?.ToString() ?? "";
 
             try
             {
-                switch (column.Name)
-                {
-                    case "Name":
-                        UpdateEvent.UpdateEventName(eventId, newValue);
-                        break;
-                    case "Date":
-                        if (DateTime.TryParse(newValue, out DateTime newDate))
-                            UpdateEvent.UpdateEventDate(eventId, newDate);
-                        break;
-                    case "Time":
-                        if (TimeSpan.TryParse(newValue, out TimeSpan newTime))
-                            UpdateEvent.UpdateEventTime(eventId, newTime);
-                        break;
-                    case "Location":
-                        UpdateEvent.UpdateEventLocation(eventId, newValue);
-                        break;
-                    case "Note":
-                        UpdateEvent.UpdateEventNote(eventId, newValue);
-                        break;
-                }
-
+                updater(id, column.Name, newValue);
                 MessageBox.Show("Данные успешно обновлены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка обновления: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                LoadEventsToGrid();
-            }
-        }
-
-        private void dataGridViewGoals_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-
-            var row = dataGridViewGoals.Rows[e.RowIndex];
-            var column = dataGridViewGoals.Columns[e.ColumnIndex];
-
-            if (!int.TryParse(row.Cells["Id"].Value?.ToString(), out int goalId))
-                return;
-
-            var newValue = row.Cells[e.ColumnIndex].Value?.ToString() ?? "";
-
-            try
-            {
-                switch (column.Name)
-                {
-                    case "Name":
-                        UpdateGoal.UpdateGoalName(goalId, newValue);
-                        break;
-                    case "Deadline":
-                        if (DateTime.TryParse(newValue, out DateTime newDate))
-                            UpdateGoal.UpdateGoalDeadline(goalId, newDate);
-                        break;
-                    case "Completeness":
-                        UpdateGoal.UpdateGoalCompleteness(goalId, newValue);
-                        break;
-                    case "Note":
-                        UpdateGoal.UpdateGoalNote(goalId, newValue);
-                        break;
-                }
-
-                MessageBox.Show("Данные успешно обновлены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка обновления: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                LoadGoalsToGrid();
-            }
-        }
-
-        private void dataGridViewTasks_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-
-            var row = dataGridViewTasks.Rows[e.RowIndex];
-            var column = dataGridViewTasks.Columns[e.ColumnIndex];
-
-            if (!int.TryParse(row.Cells["Id"].Value?.ToString(), out int taskId))
-                return;
-
-            var newValue = row.Cells[e.ColumnIndex].Value?.ToString() ?? "";
-
-            try
-            {
-                switch (column.Name)
-                {
-                    case "Name":
-                        UpdateTask.UpdateTaskName(taskId, newValue);
-                        break;
-                    case "Deadline":
-                        if (DateTime.TryParse(newValue, out DateTime newDate))
-                            UpdateTask.UpdateTaskDeadline(taskId, newDate);
-                        break;
-                    case "Completeness":
-                        UpdateTask.UpdateTaskCompleteness(taskId, newValue);
-                        break;
-                    case "Note":
-                        UpdateTask.UpdateTaskNote(taskId, newValue);
-                        break;
-                }
-
-                MessageBox.Show("Данные успешно обновлены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка обновления: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                LoadTasksToGrid();
-            }
-        }
-
-        private void dataGridViewAccounts_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-
-            var row = dataGridViewAccounts.Rows[e.RowIndex];
-            var column = dataGridViewAccounts.Columns[e.ColumnIndex];
-
-            if (!int.TryParse(row.Cells["Id"].Value?.ToString(), out int accountId))
-                return;
-
-            var newValue = row.Cells[e.ColumnIndex].Value?.ToString() ?? "";
-
-            try
-            {
-                switch (column.Name)
-                {
-                    case "Name":
-                        UpdateAccount.UpdateAccountName(accountId, newValue);
-                        break;
-                    case "Amount":
-                        if (decimal.TryParse(newValue, out decimal newAmount))
-                            UpdateAccount.UpdateAccountAmount(accountId, newAmount);
-                        break;
-                    case "Note":
-                        UpdateAccount.UpdateAccountNote(accountId, newValue);
-                        break;
-                }
-
-                MessageBox.Show("Данные успешно обновлены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка обновления: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                LoadAccountsToGrid();
-            }
-        }
-
-        private void dataGridViewOperations_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-
-            var row = dataGridViewOperations.Rows[e.RowIndex];
-            var column = dataGridViewOperations.Columns[e.ColumnIndex];
-
-            if (!int.TryParse(row.Cells["Id"].Value?.ToString(), out int operationId))
-                return;
-
-            var newValue = row.Cells[e.ColumnIndex].Value?.ToString() ?? "";
-
-            try
-            {
-                switch (column.Name)
-                {
-                    case "Type":
-                        UpdateOperation.UpdateOperationType(operationId, newValue);
-                        break;
-                    case "Date":
-                        if (DateTime.TryParse(newValue, out DateTime newDate))
-                            UpdateOperation.UpdateOperationDate(operationId, newDate);
-                        break;
-                    case "Amount":
-                        if (decimal.TryParse(newValue, out decimal newAmount))
-                            UpdateOperation.UpdateOperationAmount(operationId, newAmount);
-                        break;
-                    case "Category":
-                        UpdateOperation.UpdateOperationCategory(operationId, newValue);
-                        break;
-                    case "Note":
-                        UpdateOperation.UpdateOperationNote(operationId, newValue);
-                        break;
-                }
-
-                MessageBox.Show("Данные успешно обновлены!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка обновления: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                LoadOperationsToGrid();
+                if (grid == dataGridViewEvents) LoadEvents();
+                else if (grid == dataGridViewGoals) LoadGoals();
+                else if (grid == dataGridViewTasks) LoadTasks();
+                else if (grid == dataGridViewAccounts) LoadAccounts();
+                else if (grid == dataGridViewOperations) LoadOperations();
             }
         }
     }

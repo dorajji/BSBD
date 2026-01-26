@@ -7,12 +7,8 @@
       "RelativeMoniker": "D:0:0:{BEE2486E-350D-445C-846E-4CE7CEC3E898}|BSBD\\BSBD.csproj|solutionrelative:bsbd\\forms\\menuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BEE2486E-350D-445C-846E-4CE7CEC3E898}|BSBD\\BSBD.csproj|c:\\users\\krole\\documents\\\u0443\u0447\u0435\u0431\u0430\\\u0431\u0441\u0431\u0434\\\u043A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u043F\u043E\\bsbd\\bsbd\\databaseworker\\updatedb\\updateevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BEE2486E-350D-445C-846E-4CE7CEC3E898}|BSBD\\BSBD.csproj|solutionrelative:bsbd\\databaseworker\\updatedb\\updateevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BEE2486E-350D-445C-846E-4CE7CEC3E898}|BSBD\\BSBD.csproj|c:\\users\\krole\\documents\\\u0443\u0447\u0435\u0431\u0430\\\u0431\u0441\u0431\u0434\\\u043A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u043F\u043E\\bsbd\\bsbd\\databaseworker\\updatedb\\updateoperation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BEE2486E-350D-445C-846E-4CE7CEC3E898}|BSBD\\BSBD.csproj|solutionrelative:bsbd\\databaseworker\\updatedb\\updateoperation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BEE2486E-350D-445C-846E-4CE7CEC3E898}|BSBD\\BSBD.csproj|c:\\users\\krole\\documents\\\u0443\u0447\u0435\u0431\u0430\\\u0431\u0441\u0431\u0434\\\u043A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u043F\u043E\\bsbd\\bsbd\\forms\\menuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BEE2486E-350D-445C-846E-4CE7CEC3E898}|BSBD\\BSBD.csproj|solutionrelative:bsbd\\forms\\menuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,7 +18,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -38,37 +34,7 @@
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Bookmark",
               "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "UpdateEvent.cs",
-              "DocumentMoniker": "C:\\Users\\krole\\Documents\\\u0423\u0447\u0435\u0431\u0430\\\u0411\u0421\u0411\u0414\\\u041A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u041F\u041E\\BSBD\\BSBD\\DatabaseWorker\\UpdateDb\\UpdateEvent.cs",
-              "RelativeDocumentMoniker": "BSBD\\DatabaseWorker\\UpdateDb\\UpdateEvent.cs",
-              "ToolTip": "C:\\Users\\krole\\Documents\\\u0423\u0447\u0435\u0431\u0430\\\u0411\u0421\u0411\u0414\\\u041A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u041F\u041E\\BSBD\\BSBD\\DatabaseWorker\\UpdateDb\\UpdateEvent.cs",
-              "RelativeToolTip": "BSBD\\DatabaseWorker\\UpdateDb\\UpdateEvent.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-25T13:31:28.457Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UpdateOperation.cs",
-              "DocumentMoniker": "C:\\Users\\krole\\Documents\\\u0423\u0447\u0435\u0431\u0430\\\u0411\u0421\u0411\u0414\\\u041A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u041F\u041E\\BSBD\\BSBD\\DatabaseWorker\\UpdateDb\\UpdateOperation.cs",
-              "RelativeDocumentMoniker": "BSBD\\DatabaseWorker\\UpdateDb\\UpdateOperation.cs",
-              "ToolTip": "C:\\Users\\krole\\Documents\\\u0423\u0447\u0435\u0431\u0430\\\u0411\u0421\u0411\u0414\\\u041A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u041F\u041E\\BSBD\\BSBD\\DatabaseWorker\\UpdateDb\\UpdateOperation.cs",
-              "RelativeToolTip": "BSBD\\DatabaseWorker\\UpdateDb\\UpdateOperation.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-25T13:31:06.162Z",
-              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -78,10 +44,22 @@
               "RelativeDocumentMoniker": "BSBD\\Forms\\MenuForm.cs",
               "ToolTip": "C:\\Users\\krole\\Documents\\\u0423\u0447\u0435\u0431\u0430\\\u0411\u0421\u0411\u0414\\\u041A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u041F\u041E\\BSBD\\BSBD\\Forms\\MenuForm.cs",
               "RelativeToolTip": "BSBD\\Forms\\MenuForm.cs",
-              "ViewState": "AgIAAGsAAAAAAAAAAAAhwHYAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAANQAAAAAAAAAAAAiwMAAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-25T11:54:33.881Z",
+              "WhenOpened": "2026-01-25T22:08:10.317Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MenuForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "DocumentMoniker": "C:\\Users\\krole\\Documents\\\u0423\u0447\u0435\u0431\u0430\\\u0411\u0421\u0411\u0414\\\u041A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u041F\u041E\\BSBD\\BSBD\\Forms\\MenuForm.cs",
+              "RelativeDocumentMoniker": "BSBD\\Forms\\MenuForm.cs",
+              "ToolTip": "C:\\Users\\krole\\Documents\\\u0423\u0447\u0435\u0431\u0430\\\u0411\u0421\u0411\u0414\\\u041A\u0443\u0440\u0441\u043E\u0432\u0430\u044F\\\u041F\u041E\\BSBD\\BSBD\\Forms\\MenuForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "RelativeToolTip": "BSBD\\Forms\\MenuForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-25T22:07:52.093Z",
+              "EditorCaption": " [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]"
             }
           ]
         }
