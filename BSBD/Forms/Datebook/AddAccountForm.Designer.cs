@@ -114,7 +114,7 @@
             Font = new Font("Segoe UI", 12F);
             Margin = new Padding(4);
             Name = "AddAccountForm";
-            Text = "Account";
+            Text = "Добавить счет";
             ResumeLayout(false);
             PerformLayout();
         }

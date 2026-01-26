@@ -31,18 +31,23 @@
             UserName = new Label();
             tabControl = new TabControl();
             eventsPage = new TabPage();
+            btnDeleteEvent = new Button();
             btnAddEvent = new Button();
             dataGridViewEvents = new DataGridView();
             goalsPage = new TabPage();
+            btnDeleteGoal = new Button();
             btnAddGoal = new Button();
             dataGridViewGoals = new DataGridView();
             tasksPage = new TabPage();
+            btnDeleteTask = new Button();
             btnAddTask = new Button();
             dataGridViewTasks = new DataGridView();
             accountsPage = new TabPage();
+            btnDeleteAccount = new Button();
             btnAddAccount = new Button();
             dataGridViewAccounts = new DataGridView();
             operationsPage = new TabPage();
+            btnDeleteOperation = new Button();
             btnAddOperation = new Button();
             dataGridViewOperations = new DataGridView();
             tabControl.SuspendLayout();
@@ -87,6 +92,7 @@
             // 
             // eventsPage
             // 
+            eventsPage.Controls.Add(btnDeleteEvent);
             eventsPage.Controls.Add(btnAddEvent);
             eventsPage.Controls.Add(dataGridViewEvents);
             eventsPage.Font = new Font("Segoe UI", 9F);
@@ -96,6 +102,17 @@
             eventsPage.Size = new Size(820, 435);
             eventsPage.TabIndex = 0;
             eventsPage.Text = "События";
+            // 
+            // btnDeleteEvent
+            // 
+            btnDeleteEvent.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteEvent.Location = new Point(586, 6);
+            btnDeleteEvent.Name = "btnDeleteEvent";
+            btnDeleteEvent.Size = new Size(111, 29);
+            btnDeleteEvent.TabIndex = 1;
+            btnDeleteEvent.Text = "Удалить";
+            btnDeleteEvent.UseVisualStyleBackColor = true;
+            btnDeleteEvent.Click += btnDeleteEvent_Click;
             // 
             // btnAddEvent
             // 
@@ -122,6 +139,7 @@
             // 
             // goalsPage
             // 
+            goalsPage.Controls.Add(btnDeleteGoal);
             goalsPage.Controls.Add(btnAddGoal);
             goalsPage.Controls.Add(dataGridViewGoals);
             goalsPage.Font = new Font("Segoe UI", 9F);
@@ -131,6 +149,17 @@
             goalsPage.Size = new Size(820, 435);
             goalsPage.TabIndex = 1;
             goalsPage.Text = "Цели";
+            // 
+            // btnDeleteGoal
+            // 
+            btnDeleteGoal.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteGoal.Location = new Point(586, 6);
+            btnDeleteGoal.Name = "btnDeleteGoal";
+            btnDeleteGoal.Size = new Size(111, 29);
+            btnDeleteGoal.TabIndex = 1;
+            btnDeleteGoal.Text = "Удалить";
+            btnDeleteGoal.UseVisualStyleBackColor = true;
+            btnDeleteGoal.Click += btnDeleteGoal_Click;
             // 
             // btnAddGoal
             // 
@@ -154,9 +183,11 @@
             dataGridViewGoals.RowHeadersWidth = 51;
             dataGridViewGoals.Size = new Size(806, 387);
             dataGridViewGoals.TabIndex = 0;
+            dataGridViewGoals.CellEndEdit += dataGridViewGoals_CellEndEdit;
             // 
             // tasksPage
             // 
+            tasksPage.Controls.Add(btnDeleteTask);
             tasksPage.Controls.Add(btnAddTask);
             tasksPage.Controls.Add(dataGridViewTasks);
             tasksPage.Font = new Font("Segoe UI", 9F);
@@ -165,6 +196,17 @@
             tasksPage.Size = new Size(820, 435);
             tasksPage.TabIndex = 2;
             tasksPage.Text = "Задачи";
+            // 
+            // btnDeleteTask
+            // 
+            btnDeleteTask.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteTask.Location = new Point(586, 6);
+            btnDeleteTask.Name = "btnDeleteTask";
+            btnDeleteTask.Size = new Size(111, 29);
+            btnDeleteTask.TabIndex = 1;
+            btnDeleteTask.Text = "Удалить";
+            btnDeleteTask.UseVisualStyleBackColor = true;
+            btnDeleteTask.Click += btnDeleteTask_Click;
             // 
             // btnAddTask
             // 
@@ -188,9 +230,11 @@
             dataGridViewTasks.RowHeadersWidth = 51;
             dataGridViewTasks.Size = new Size(806, 387);
             dataGridViewTasks.TabIndex = 0;
+            dataGridViewTasks.CellEndEdit += dataGridViewTasks_CellEndEdit;
             // 
             // accountsPage
             // 
+            accountsPage.Controls.Add(btnDeleteAccount);
             accountsPage.Controls.Add(btnAddAccount);
             accountsPage.Controls.Add(dataGridViewAccounts);
             accountsPage.Font = new Font("Segoe UI", 9F);
@@ -199,6 +243,17 @@
             accountsPage.Size = new Size(820, 435);
             accountsPage.TabIndex = 3;
             accountsPage.Text = "Счета";
+            // 
+            // btnDeleteAccount
+            // 
+            btnDeleteAccount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteAccount.Location = new Point(586, 6);
+            btnDeleteAccount.Name = "btnDeleteAccount";
+            btnDeleteAccount.Size = new Size(111, 29);
+            btnDeleteAccount.TabIndex = 1;
+            btnDeleteAccount.Text = "Удалить";
+            btnDeleteAccount.UseVisualStyleBackColor = true;
+            btnDeleteAccount.Click += btnDeleteAccount_Click;
             // 
             // btnAddAccount
             // 
@@ -222,9 +277,11 @@
             dataGridViewAccounts.RowHeadersWidth = 51;
             dataGridViewAccounts.Size = new Size(806, 387);
             dataGridViewAccounts.TabIndex = 1;
+            dataGridViewAccounts.CellEndEdit += dataGridViewAccounts_CellEndEdit;
             // 
             // operationsPage
             // 
+            operationsPage.Controls.Add(btnDeleteOperation);
             operationsPage.Controls.Add(btnAddOperation);
             operationsPage.Controls.Add(dataGridViewOperations);
             operationsPage.Font = new Font("Segoe UI", 9F);
@@ -233,6 +290,17 @@
             operationsPage.Size = new Size(820, 435);
             operationsPage.TabIndex = 4;
             operationsPage.Text = "Операции";
+            // 
+            // btnDeleteOperation
+            // 
+            btnDeleteOperation.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteOperation.Location = new Point(586, 6);
+            btnDeleteOperation.Name = "btnDeleteOperation";
+            btnDeleteOperation.Size = new Size(111, 29);
+            btnDeleteOperation.TabIndex = 1;
+            btnDeleteOperation.Text = "Удалить";
+            btnDeleteOperation.UseVisualStyleBackColor = true;
+            btnDeleteOperation.Click += btnDeleteOperation_Click;
             // 
             // btnAddOperation
             // 
@@ -256,6 +324,7 @@
             dataGridViewOperations.RowHeadersWidth = 51;
             dataGridViewOperations.Size = new Size(806, 387);
             dataGridViewOperations.TabIndex = 1;
+            dataGridViewOperations.CellEndEdit += dataGridViewOperations_CellEndEdit;
             // 
             // MenuForm
             // 
@@ -301,5 +370,10 @@
         private Button btnAddTask;
         private Button btnAddAccount;
         private Button btnAddOperation;
+        private Button btnDeleteEvent;
+        private Button btnDeleteGoal;
+        private Button btnDeleteTask;
+        private Button btnDeleteAccount;
+        private Button btnDeleteOperation;
     }
 }

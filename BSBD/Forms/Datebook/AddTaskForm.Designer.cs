@@ -135,7 +135,7 @@
             Font = new Font("Segoe UI", 12F);
             Margin = new Padding(4);
             Name = "AddTaskForm";
-            Text = "Task";
+            Text = "Добавить задачу";
             ResumeLayout(false);
             PerformLayout();
         }

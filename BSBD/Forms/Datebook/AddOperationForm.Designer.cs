@@ -53,7 +53,7 @@
             Add.TabIndex = 20;
             Add.Text = "Добавить";
             Add.UseVisualStyleBackColor = true;
-            Add.Click += this.Add_Click;
+            Add.Click += Add_Click;
             // 
             // NoteBox
             // 
@@ -193,7 +193,7 @@
             Font = new Font("Segoe UI", 12F);
             Margin = new Padding(4);
             Name = "AddOperationForm";
-            Text = "Operation";
+            Text = "Добавить операцию";
             ResumeLayout(false);
             PerformLayout();
         }

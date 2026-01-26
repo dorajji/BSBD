@@ -147,7 +147,7 @@
             изменитьEmailToolStripMenuItem.Text = "Изменить Email";
             изменитьEmailToolStripMenuItem.Click += изменитьEmailToolStripMenuItem_Click;
             // 
-            // UserInfo
+            // UserInfoForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -156,9 +156,9 @@
             Controls.Add(Email);
             Controls.Add(Password);
             Controls.Add(UserName);
-            Name = "UserInfo";
+            Name = "UserInfoForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "UserInfo";
+            Text = "Информация о пользователе";
             Load += UserInfo_Load;
             contextMenuStrip_UserName.ResumeLayout(false);
             contextMenuStrip_Password.ResumeLayout(false);

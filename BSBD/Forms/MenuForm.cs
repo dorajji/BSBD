@@ -296,5 +296,82 @@ namespace BSBD
                 else if (grid == dataGridViewOperations) LoadOperations();
             }
         }
+        private void DeleteRow(DataGridView grid, string procedureName, string idColumnName = "Id")
+        {
+            if (grid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Выберите строку для удаления.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var row = grid.SelectedRows[0];
+            if (!int.TryParse(row.Cells[idColumnName]?.Value?.ToString(), out int id))
+            {
+                MessageBox.Show("Не удалось определить ID записи.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Вы уверены, что хотите удалить эту запись?",
+                "Подтверждение",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result != DialogResult.Yes) return;
+
+            try
+            {
+                ExecuteDeleteProcedure(procedureName, id);
+
+                MessageBox.Show("Запись успешно удалена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // Перезагружаем данные
+                if (grid == dataGridViewEvents) LoadEvents();
+                else if (grid == dataGridViewGoals) LoadGoals();
+                else if (grid == dataGridViewTasks) LoadTasks();
+                else if (grid == dataGridViewAccounts) LoadAccounts();
+                else if (grid == dataGridViewOperations) LoadOperations();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка удаления: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ExecuteDeleteProcedure(string procedureName, int id)
+        {
+            using var connection = new SqlConnection(AppSession.ConnectionString);
+            using var command = new SqlCommand($"dbo.{procedureName}", connection);
+            command.CommandType = CommandType.StoredProcedure;
+            command.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+
+            connection.Open();
+            command.ExecuteNonQuery();
+        }
+        private void btnDeleteEvent_Click(object sender, EventArgs e)
+        {
+            DeleteRow(dataGridViewEvents, "DeleteEvent");
+        }
+
+        private void btnDeleteGoal_Click(object sender, EventArgs e)
+        {
+            DeleteRow(dataGridViewGoals, "DeleteGoal");
+        }
+
+        private void btnDeleteTask_Click(object sender, EventArgs e)
+        {
+            DeleteRow(dataGridViewTasks, "DeleteTask");
+        }
+
+        private void btnDeleteAccount_Click(object sender, EventArgs e)
+        {
+            DeleteRow(dataGridViewAccounts, "DeleteAccount");
+        }
+
+        private void btnDeleteOperation_Click(object sender, EventArgs e)
+        {
+            DeleteRow(dataGridViewOperations, "DeleteOperation");
+        }
     }
 }
